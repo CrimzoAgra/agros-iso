@@ -18,7 +18,7 @@ if [[ -z $iso ]]; then
     iso=$(newest_iso) || true
 fi
 [[ -f $iso ]] || { echo "No ISO to boot (${iso:-none in out/desktop})"; exit 2; }
-qemu=$(command -v qemu-system-x86_64) || { echo "No QEMU (qemu-system-x86_64: Arch's qemu-system-x86)"; exit 2; }
+qemu=$(command -v qemu-system-x86_64) || { echo "No QEMU (qemu-system-x86_64: Arch's qemu-system-x86, plus qemu-hw-display-virtio-gpu and -vga)"; exit 2; }
 # The firmware, and a copy of its variables' store to write to: Arch's edk2-ovmf, Debian's and Ubuntu's ovmf
 code='' vars=''
 for d in ${AGROS_OVMF_DIRS:-/usr/share/edk2/x64 /usr/share/OVMF /usr/share/edk2-ovmf/x64}; do

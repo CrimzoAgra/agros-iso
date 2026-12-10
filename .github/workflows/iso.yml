@@ -265,7 +265,7 @@ jobs:
         if: steps.done.outputs.cache-hit != 'true' && steps.gate.outputs.held != 'true' && steps.build.outputs.held != 'true'
         working-directory: /home/builder/agros-iso
         run: |
-          pacman -S --noconfirm --needed qemu-system-x86 edk2-ovmf
+          pacman -S --noconfirm --needed qemu-system-x86 qemu-hw-display-virtio-gpu qemu-hw-display-virtio-vga edk2-ovmf
           src_dir=$PWD
           . ./util-msg.sh && . ./util.sh
           iso=$(newest_iso) && [ -n "$iso" ] || { echo "::error::No ISO in the build's files"; exit 1; }
