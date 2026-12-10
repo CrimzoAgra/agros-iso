@@ -52,6 +52,7 @@ The AgrOS ones in `archiso/airootfs/`:
 | `usr/local/bin/pkexec-wrapper` | Runs the installer as root under Hyprland (below) |
 | `etc/pacman.d/hooks/agros-live-rate-mirrors-off.hook` | Turns `cachyos-rate-mirrors.timer` off on the live system once its package has enabled it (only for the build: removed afterwards, as CachyOS's build-time hooks are) |
 | `etc/pacman.d/hooks/zz-agros-live-branding.hook`, `agros-live-branding` | Puts AgrOS's name back in `/etc/os-release` and `/etc/lsb-release` after CachyOS's hooks have written CachyOS's there, as `agros-system`'s `agros-branding` does on the installed system (only for the build, removed afterwards) |
+| `etc/pacman.d/hooks/86-agros-live-splash.hook`, `agros-live-splash` | Sets Plymouth on simpledrm (`UseSimpledrm=1` in `plymouthd.conf`) and AgrOS's splash as the theme once `agros-splash` is installed, before mkinitcpio's own hook makes the ISO's boot image (name order); only for the build, removed afterwards as the other build hooks |
 | `usr/share/agros/netinstall.yaml` | The installer's package list |
 | `usr/share/agros/installer-splash/` | The splash shown while the installer gets ready (below) |
 | `usr/share/calamares/branding/agros/` | The installer's branding (below) |
@@ -170,7 +171,8 @@ The AgrOS ones in `archiso/airootfs/`:
     keys: CachyOS's newer installer installs every group whatever its platform, so the handheld kernel went on every
     PC.
   - No **Support for HP Printer/Scanner** group (unticked by CachyOS): `agros-desktop` has CUPS and HPLIP already.
-  - No **Plymouth** group (the boot splash): `agros-desktop`'s `agros-boot` needs the same three packages.
+  - No **Plymouth** group (the boot splash, CachyOS's themes): `agros-desktop`'s `agros-boot` brings Plymouth and
+    AgrOS's own splash (`agros-splash`).
   - No **Firefox and language package** (`agros-desktop` has LibreWolf), Alacritty (AgrOS's terminal is foot),
     `cachyos-hello` (AgrOS has `agros-welcome`), `cachyos-fish-config` and `cachyos-micro-settings`
     (`agros-hyprland-settings` has AgrOS's own fish and micro settings in `/etc/skel`, and replaces them).
@@ -210,8 +212,10 @@ The AgrOS ones in `archiso/airootfs/`:
   colour (`#bec4ee`).
 - No boot text on the menus' normal entries (GRUB's `grub.cfg` and `loopback.cfg`, syslinux's BIOS and PXE ones):
   `quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=false`, the list an installed AgrOS gets from agros's
-  `system/boot-video-mode` (`QUIET`, the one list), less `splash` (there's no Plymouth on the live ISO). The Legacy
-  Hardware / Fallback (nomodeset) entries keep the text, for troubleshooting.
+  `system/boot-video-mode` (`QUIET`, the one list), `splash` included: the live ISO shows AgrOS's splash (Plymouth
+  and `agros-splash` in the package list, Plymouth's hook after `udev` in `archiso.conf`, on simpledrm as no GPU driver
+  is in the boot image), so the screen isn't black for the minute or two the ISO takes to start. The Legacy Hardware /
+  Fallback (nomodeset) entries and the Console one keep the text, for troubleshooting.
 - The live system's `pacman.conf` checks `[cachyos]`'s signatures as every other repo's (CachyOS's
   `SigLevel = Optional TrustAll` for it is gone; its key is in the keyring `pacman-init.service` makes at boot).
 - Gone from the live system, unused or replaced by AgrOS's own: `etc/hosts` (it pinned `raw.githubusercontent.com` to

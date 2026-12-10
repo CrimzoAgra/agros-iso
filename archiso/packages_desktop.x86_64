@@ -179,6 +179,10 @@ xl2tpd
 zfs-utils
 # AgrOS: its repo's signing key, trusted by the live system and copied to the installed one
 agros-keyring
+# AgrOS: its boot splash from the boot menu to the desktop, as the installed system's (Plymouth, agros-splash's
+# leaves; set by the build: 86-agros-live-splash.hook)
+plymouth
+agros-splash
 # AgrOS: the live session is AgrOS's desktop (Hyprland, Caelestia and AgrOS's settings), started by greetd; the rest of
 # agros-desktop (games, office, the big apps) only on the installed system
 hyprland

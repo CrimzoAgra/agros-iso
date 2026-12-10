@@ -23,8 +23,10 @@ On BIOS (syslinux, starts the first entry after 15 seconds):
 - **AgrOS Fallback (nomodeset)**: as the Legacy Hardware entry above.
 - Boot existing OS, Memtest86+, Hardware Information (HDT), reboot and power off.
 
-The live session's entries boot with no text on the screen (the kernel's and systemd's messages hidden, as on an
-installed AgrOS). The Legacy Hardware and Fallback entries show it, so you can see where a boot stops.
+The live session's entries boot with AgrOS's splash and no text on the screen (the kernel's and systemd's messages
+hidden, as on an installed AgrOS): the logo's leaves draw themselves and go again until the desktop is up. From a USB
+stick that takes a minute or two, longer on an older stick or a USB 2 port, so give it that before deciding it's stuck.
+The Console, Legacy Hardware and Fallback entries show the text, so you can see where a boot stops.
 
 ## The live session
 

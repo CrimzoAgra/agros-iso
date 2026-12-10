@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# remove from airootfs!
+# AgrOS's boot splash on the live system, as an installed one has it: Plymouth on simpledrm (UseSimpledrm=1 in
+# plymouthd.conf, as CachyOS's installer sets on installs: the splash up on the firmware's screen from the start, not
+# waiting for the GPU's driver, and amdgpu's early-KMS race avoided) and agros-splash's theme set (splash-theme, without
+# making the boot images: mkinitcpio's hook makes the ISO's after this). Only for the build (86-agros-live-splash.hook)
+#   agros-live-splash [<plymouthd.conf> [<splash-theme>]]   (others: the test's)
+set -euo pipefail
+f=${1:-/etc/plymouth/plymouthd.conf} theme=${2:-/usr/lib/agros/splash-theme}
+mkdir -p "${f%/*}" && touch "$f"
+if grep -q '^UseSimpledrm=' "$f"; then
+    sed -i 's/^UseSimpledrm=.*/UseSimpledrm=1/' "$f"
+elif grep -q '^\[Daemon\]' "$f"; then
+    sed -i '0,/^\[Daemon\]/s//[Daemon]\nUseSimpledrm=1/' "$f"
+else
+    printf '[Daemon]\nUseSimpledrm=1\n' >>"$f"
+fi
+"$theme" --no-initramfs

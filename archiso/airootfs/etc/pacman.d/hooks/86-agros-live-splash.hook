@@ -1,0 +1,16 @@
+# remove from airootfs!
+# AgrOS's boot splash on the live system (agros-live-splash): set once agros-splash is in, before mkinitcpio's own hook
+# (90-mkinitcpio-install.hook, hooks run in name order) makes the ISO's boot images, which then carry it. Only for the
+# build: zzzz99-... removes it
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = agros-splash
+
+[Action]
+Description = AgrOS's boot splash on the live system...
+When = PostTransaction
+Depends = bash
+Depends = sed
+Exec = /usr/bin/bash /etc/pacman.d/hooks/agros-live-splash
