@@ -1,0 +1,13 @@
+# The live system's "ready" line on the serial port for the ISO's boot check in CI (agros-live-ready, bootcheck.sh).
+# Only in a VM: on a PC, a serial port may have something plugged into it
+[Unit]
+Description=AgrOS live system ready line on the serial port (the ISO's CI boot check)
+ConditionVirtualization=vm
+After=graphical.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/agros-live-ready
+
+[Install]
+WantedBy=graphical.target

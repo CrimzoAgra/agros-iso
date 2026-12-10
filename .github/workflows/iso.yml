@@ -11,8 +11,8 @@ name: ISO
 on:
   push:
     branches: [main]
-    # (not for what doesn't go into the ISO or its build: the docs, the VM test, the tests; this workflow's own changes
-    # do)
+    # (not for what doesn't go into the ISO or its build: the docs, the VM test, the boot check's script, the tests; this
+    # workflow's own changes do)
     # (also the files "What changed" counts: it reads this list, GitHub's rules, the last match wins)
     paths:
       - '**'
@@ -20,6 +20,7 @@ on:
       - '!docs/**'
       - '!manual/**'
       - '!testiso.sh'
+      - '!bootcheck.sh'
       - '!tests/**'
       - '!LICENSE'
       - '!.gitignore'
@@ -94,7 +95,8 @@ jobs:
     # (a manual run from another branch would make that branch's ISO the download) (not always(): with it, a check
     # (its sourceforge job skipped) cancelled before this job started still ran the whole build)
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.sourceforge.result == 'success' || inputs.check) }}
-    timeout-minutes: 210
+    # (the build, and the boot check: up to 90 minutes where there's no KVM)
+    timeout-minutes: 300
     defaults:
       run:
         shell: bash -eo pipefail {0}
@@ -254,6 +256,21 @@ jobs:
           elif [ "$rc" != 0 ]; then
             exit "$rc"
           fi
+      # The new ISO booted before it goes anywhere (bootcheck.sh: QEMU with UEFI firmware, the boot menu's default entry,
+      # until the live system says on its serial port that the live session is up and the installer started): one that
+      # doesn't start fails this job, so nothing is published (the publish job needs it; the weekly status says so). A
+      # check (the CachyOS sync's merge) is booted too. KVM where the runner has /dev/kvm (this container is privileged),
+      # plain emulation otherwise: slower, a longer wait (its time is in the log)
+      - name: Boot check
+        if: steps.done.outputs.cache-hit != 'true' && steps.gate.outputs.held != 'true' && steps.build.outputs.held != 'true'
+        working-directory: /home/builder/agros-iso
+        run: |
+          pacman -S --noconfirm --needed qemu-system-x86 edk2-ovmf
+          src_dir=$PWD
+          . ./util-msg.sh && . ./util.sh
+          iso=$(newest_iso) && [ -n "$iso" ] || { echo "::error::No ISO in the build's files"; exit 1; }
+          rc=0; ./bootcheck.sh "$iso" || rc=$?
+          [ "$rc" = 0 ] || { echo "::error::The new ISO didn't start up to the installer in QEMU (bootcheck.sh, above): not published"; exit 1; }
       - name: The ISO, for the publish job
         if: steps.done.outputs.cache-hit != 'true' && steps.gate.outputs.held != 'true' && steps.build.outputs.held != 'true' && !inputs.check
         uses: actions/upload-artifact@v7

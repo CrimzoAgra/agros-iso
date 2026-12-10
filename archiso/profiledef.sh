@@ -28,4 +28,5 @@ file_permissions=(
   ["/usr/local/bin/agros-calamares-config"]="0:0:755"
   ["/usr/local/bin/agros-gate-install"]="0:0:755"
   ["/usr/local/bin/live-session-menu"]="0:0:755"
+  ["/usr/local/bin/agros-live-ready"]="0:0:755"
 )

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Says on the serial port when the live system is ready to install, for the ISO's boot check in CI (bootcheck.sh):
+# "AGROS-LIVE-READY" once the live session is up (graphical.target, the live user's Hyprland) and the installer's
+# prerequisites are (the package keys, and calamares-online.sh through its own checks, online, the clock, the keys again
+# and AgrOS's settings, to Calamares running). Each step's line as it's reached, and while any is missing a line a
+# minute naming them, the failed units and the installer log's last line. Only in a VM (agros-live-ready.service: a
+# PC's serial port may have something on it). (AGROS_SERIAL: another file, the test's; AGROS_POLL: seconds between
+# looks, 2; AGROS_TICKS: looks between the "waiting" lines, 30)
+out=${AGROS_SERIAL:-/dev/ttyS0}
+say() { printf '%s\n' "$*" >>"$out" 2>/dev/null || true; }
+log=/home/liveuser/cachy-install.log
+steps=(graphical session keys installer)
+graphical() { [[ $(systemctl is-active graphical.target 2>/dev/null) == active ]]; }
+session() { pgrep -u liveuser -x Hyprland >/dev/null; }
+keys() { [[ $(systemctl is-active pacman-init.service 2>/dev/null) == active ]]; }
+installer() { pgrep -x calamares >/dev/null; }
+declare -A done_
+say "AGROS-LIVE: up, waiting for the live session and the installer"
+tick=0
+while :; do
+    missing=()
+    for s in "${steps[@]}"; do
+        [[ -n ${done_[$s]:-} ]] && continue
+        if "$s"; then
+            done_[$s]=1
+            say "AGROS-LIVE: $s ready"
+        else
+            missing+=("$s")
+        fi
+    done
+    if ((!${#missing[@]})); then
+        say "AGROS-LIVE-READY"
+        exit 0
+    fi
+    if ((++tick % ${AGROS_TICKS:-30} == 0)); then
+        failed=$(systemctl --failed --plain --no-legend 2>/dev/null | awk '{ print $1 }' | paste -sd' ')
+        last=$(grep -v '^\s*$' "$log" 2>/dev/null | tail -n 1)
+        say "AGROS-LIVE-WAITING: ${missing[*]}; failed units: ${failed:-none}; installer log: ${last:-none}"
+    fi
+    sleep "${AGROS_POLL:-2}"
+done
