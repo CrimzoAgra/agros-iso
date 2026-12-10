@@ -381,7 +381,7 @@ autostart's systemd unit doesn't get Caelestia's Hyprland environment).
 | `branding.desc` | The names, URLs (AgrOS's repo and issues), images and sidebar colours; a 1100x520 window, the step bar at the bottom (`sidebar: qml,bottom`) |
 | `stylesheet.qss` | The desktop's dark scheme (primary `#bec4ee`), Rubik like the shell, pill buttons and fields, rounded panels, styled check boxes, drop-downs and the package list's highlight |
 | `calamares-sidebar.qml` | The step bar: pills, clickable back to any step and forward as far as reached (through Back and Next, so each page's checks apply), the steps not reached yet greyed |
-| `LoadingLogo.qml`, `show.qml` | The install page's slideshow: the logo's leaves drawn from the centre out and gone the same way |
+| `LoadingLogo.qml`, `show.qml` | The install page's slideshow: the logo's leaves drawn from the centre out and gone the same way, and under them four lines, 15 s each: the first login finishes the apps, accounts come back from a pen drive (Restore accounts), Super opens the app menu, Esc at boot for Windows. The installed system's boot splash plays the same leaves (agros's `agros-splash`, frames drawn from this file) |
 | `logo.png`, `icon.png`, `welcome.png` | The logo, the window icon and the welcome page's picture |
 | `*.svg` | The check mark, drop-down arrow and tree branches the stylesheet uses |
 

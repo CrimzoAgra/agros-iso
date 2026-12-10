@@ -53,7 +53,9 @@ It's CachyOS's installer (Calamares) with AgrOS's look and settings:
 
 - AgrOS's name, logo and colours, in the desktop's dark style with the Rubik font, pill buttons and rounded fields.
 - The steps are pills along the bottom. Click one to go back to it, or forward as far as you've got.
-- While it installs, the logo's leaves draw themselves as the loading animation.
+- While it installs, the logo's leaves draw themselves as the loading animation, with a line below them every 15
+  seconds on what comes next: the first login finishing the apps, bringing your accounts back from your pen drive,
+  Super for the app menu, and Esc as the computer starts for Windows.
 - There's no page to pick a desktop: AgrOS is the desktop.
 - It suggests a computer name starting with `agros-`, names the firmware's boot entry `AgrOS`, and sets up AgrOS's
   login screen on the new system.
