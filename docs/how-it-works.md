@@ -360,7 +360,10 @@ autostart's systemd unit doesn't get Caelestia's Hyprland environment).
   step is set to GRUB (`efiBootLoader: "grub"`, its `efiBootLoaderVar` removed: with it and no page, no bootloader was
   installed), `pacstrap` and `grubcfg` (their `main.py`) take GRUB when nothing was chosen, and the partition page
   starts on GRUB's settings (`partition.conf`: the boot partition at `/boot/efi`, 512 MB, as CachyOS's GRUB override
-  has it), with `allowZfsEncryption: false` there too. Fails if any of these didn't apply.
+  has it), with `allowZfsEncryption: false` there too. Fails if any of these didn't apply. **Encrypt system** (LUKS2)
+  stays offered: `/boot` is on the encrypted root and GRUB 2.16 opens LUKS2's Argon2id keys, CachyOS's
+  `luksbootkeyfile` puts a key in the boot image (one passphrase, GRUB's, in a US layout), and agros-boot puts
+  Plymouth before `sd-encrypt`; what it means for the user is in agros's manual (Installing, Encrypting the drive).
 - Installing beside Windows: an EFI partition already on the disk is used down to 64 MB (`partition.conf`'s
   `efi.minimumSize`, added; a minimum CachyOS sets is kept), not refused below the 512 MB a new one is made. Windows
   makes its own 100 MB, and **Install alongside** and **Replace a partition** stayed greyed out ("too small"); GRUB
