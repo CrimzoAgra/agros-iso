@@ -60,7 +60,8 @@ cd archiso && sudo rm -rf packages.x86_64 airootfs/etc/{motd,environment,version
 **The stick doesn't boot.** Turn off Secure Boot in the BIOS: CachyOS, and so AgrOS, doesn't boot with it on.
 
 **It hangs or the screen stays black.** Pick **AgrOS Legacy Hardware (GPU nomodeset)** on UEFI or **AgrOS Fallback
-(nomodeset)** on BIOS. Those two show the boot's text (the others hide it), so if it still hangs you see where.
+(nomodeset)** on BIOS. Those two show the boot's text (the others hide it), so if it still hangs you see where. **AgrOS
+Console (no desktop)** on UEFI starts no desktop at all: a text login (`liveuser`, no password) to look around in.
 
 ## Installing
 

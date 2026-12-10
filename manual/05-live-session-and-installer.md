@@ -8,13 +8,18 @@ banner behind it.
 On UEFI (GRUB, starts **AgrOS** after 10 seconds; the menu's first line is only the "Welcome to AgrOS" title):
 
 - **AgrOS**: the live session on CachyOS's kernel. The default.
-- **AgrOS Legacy Hardware (GPU nomodeset)**: the same with the graphics drivers' own modes off and NVIDIA's driver
-  not loaded. For a screen that stays black.
+- **AgrOS LTS Kernel**: the same on CachyOS's long-term kernel, for hardware the newest kernel trips on.
+- **AgrOS Console (no desktop)**: a text login only (`liveuser`, no password; `sudo` for root), on the long-term
+  kernel with NVIDIA's driver not loaded and the boot's text shown. For repairing an installed system by hand, or
+  seeing why the desktop doesn't start.
+- **AgrOS Legacy Hardware (GPU nomodeset)**: the same as **AgrOS LTS Kernel** with the graphics drivers' own modes off
+  and NVIDIA's driver not loaded. For a screen that stays black.
 - Memtest86+, UEFI Firmware Settings, shut down and restart.
 
 On BIOS (syslinux, starts the first entry after 15 seconds):
 
-- **AgrOS default**: the live session.
+- **AgrOS default**: the live session (on the long-term kernel).
+- **AgrOS current kernel**: the live session on CachyOS's newest kernel.
 - **AgrOS Fallback (nomodeset)**: as the Legacy Hardware entry above.
 - Boot existing OS, Memtest86+, Hardware Information (HDT), reboot and power off.
 
@@ -24,7 +29,8 @@ installed AgrOS). The Legacy Hardware and Fallback entries show it, so you can s
 ## The live session
 
 The live session is AgrOS's own desktop: Hyprland with the Caelestia shell and AgrOS's settings. greetd logs the live
-user (`liveuser`) straight in. If you log out, you get a text login that starts the desktop again.
+user (`liveuser`) straight in. If you log out, you get a text login that starts the desktop again: log in as
+`liveuser`, with no password (press Enter at the password prompt). `liveuser` can use `sudo` without a password.
 
 It's cut down to what installing needs:
 
