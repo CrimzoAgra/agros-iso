@@ -318,8 +318,11 @@ autostart's systemd unit doesn't get Caelestia's Hyprland environment).
   -rk0`, about 4 GB the install left there; kept otherwise until three newer versions of each came); deletes the
   snapshots the install's own package runs made (the boot menu's list starts with the installation's alone); runs
   agros-boot's `boot-menu` and `splash-theme` now that GRUB is set up (agros-boot's own install runs before `/boot/grub`
-  exists, and the `grubcfg` and `plymouthcfg` steps set CachyOS's after it; on an AMD GPU `splash-theme` keeps the plain
-  `cachyos` theme CachyOS's `plymouthcfg` picks there, as its animated one breaks on some AMD GPUs); and last, copies
+  exists, and the `grubcfg` and `plymouthcfg` steps set CachyOS's after it; on an AMD GPU without simpledrm
+  `splash-theme` sets the plain `bgrt` theme, as an animated one breaks on some AMD GPUs); with an NVIDIA display
+  controller (`lspci`, class `03xx`, vendor `10de`), installs `agros-nvidia` (the driver in the boot image, so the
+  splash and the desktop start on it), whose own install makes the boot images once (`splash-theme --no-initramfs`
+  before it; if pacman fails, `mkinitcpio -P` instead, and `agros-welcome --system` installs it later); and last, copies
   `caelestia-greeter`'s greetd config into place and enables greetd (CachyOS's installer enables greetd only for its
   `noctalia-greeter`, so without this AgrOS would boot to a text login). Added where CachyOS's settings don't have it
   (the `cachyos` branch), before the btrfs snapshot whichever module takes it (a `shellprocess` script, or `gucc`,

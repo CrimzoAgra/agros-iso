@@ -53,14 +53,27 @@ script:
       # The downloaded packages, once: the install leaves about 4 GB of them in the cache, kept until three newer
       # versions of each come (paccache.timer). Updates download their own
       paccache -rk0 >/dev/null || echo "AgrOS: the package cache left as it was"
-      # AgrOS's boot menu (hidden, 1 s, quiet, AgrOS's GRUB theme) and fast splash, now that GRUB is set up: agros-boot's own install ran
+      # AgrOS's boot menu (hidden, 1 s, quiet, AgrOS's GRUB theme) and splash, now that GRUB is set up: agros-boot's own install ran
       # before /boot/grub existed (boot-menu left it for now), and the installer's grubcfg and plymouthcfg steps set CachyOS's after it.
       # boot-menu keeps CachyOS's settings as grub.agros-orig and notes its run (agros-boot's upgrades don't run it again unchanged);
-      # on an AMD GPU splash-theme keeps CachyOS's plain splash, as plymouthcfg chose
+      # on an AMD GPU without simpledrm splash-theme sets a plain splash, as plymouthcfg chose
       # (timeout 3600, as CachyOS's own steps have: the splash rebuilds both kernels' initramfs, and the boot menu
       # looks for other systems on every disk; cut off, the whole install would fail at its end)
       /usr/lib/agros/boot-menu || echo "AgrOS: the boot menu left as it was"
-      /usr/lib/agros/splash-theme || echo "AgrOS: the splash left as it was"
+      # With an NVIDIA graphics card (lspci: a display controller, class 03xx, made by NVIDIA, 10de), its driver loaded from
+      # the start of the boot (agros-nvidia, as agros-welcome's hardware step installs it: an optional button at the first
+      # login, which an admin might never press, the boot waiting for the driver meanwhile). Then the splash is set without
+      # making the boot images: agros-nvidia's install makes them, with it (mkinitcpio's own hook), once. Not installed:
+      # said, and the boot images made here as they would have been
+      if lspci -n 2>/dev/null | grep -q ' 03[0-9][0-9]: 10de:'; then
+        /usr/lib/agros/splash-theme --no-initramfs || echo "AgrOS: the splash left as it was"
+        if ! pacman -S --noconfirm agros-nvidia; then
+          echo "AgrOS: the early NVIDIA driver not installed (agros-welcome --system installs it later)"
+          mkinitcpio -P || echo "AgrOS: the boot images not made again"
+        fi
+      else
+        /usr/lib/agros/splash-theme || echo "AgrOS: the splash left as it was"
+      fi
       if [ -f /etc/greetd/caelestia-greeter/greetd-config.toml ]; then
         cp -f /etc/greetd/caelestia-greeter/greetd-config.toml /etc/greetd/config.toml
         chmod 644 /etc/greetd/config.toml

@@ -56,6 +56,9 @@ It's CachyOS's installer (Calamares) with AgrOS's look and settings:
 - While it installs, the logo's leaves draw themselves as the loading animation, with a line below them every 15
   seconds on what comes next: the first login finishing the apps, bringing your accounts back from your pen drive,
   Super for the app menu, and Esc as the computer starts for Windows.
+- On a PC with an NVIDIA graphics card, it installs AgrOS's early NVIDIA driver (`agros-nvidia`) as well, so the boot
+  doesn't wait for the driver; the first login's **Hardware apps** button still covers the rest (Razer, Logitech,
+  VMware...).
 - There's no page to pick a desktop: AgrOS is the desktop.
 - It suggests a computer name starting with `agros-`, names the firmware's boot entry `AgrOS`, and sets up AgrOS's
   login screen on the new system.
